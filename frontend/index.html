@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 Gestor de Horarios Universitarios</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <span class="material-symbols-outlined">school</span>
+        Universidad Mariano Gálvez de Guatemala
+      </div>
+      <div class="sidebar-subtitle">Sistema de Gestión Académica</div>
+    </div>
+    
+    <div class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="schedule">
+        <span class="nav-icon material-symbols-outlined">calendar_month</span>
+        <span>Horarios</span>
+      </a>
+      <a href="#" class="nav-item" data-view="teachers">
+        <span class="nav-icon material-symbols-outlined">person</span>
+        <span>Catedráticos</span>
+      </a>
+      <a href="#" class="nav-item" data-view="classrooms">
+        <span class="nav-icon material-symbols-outlined">meeting_room</span>
+        <span>Salones</span>
+      </a>
+      <a href="#" class="nav-item" data-view="subjects">
+        <span class="nav-icon material-symbols-outlined">school</span>
+        <span>Carreras</span>
+      </a>
+      <a href="#" class="nav-item" data-view="export">
+        <span class="nav-icon material-symbols-outlined">download</span>
+        <span>Exportar</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="sidebar-toggle" id="sidebar-toggle">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="page-title" id="page-title">Gestión de Horarios</h1>
+      </div>
+      <div class="header-right">
+        <!-- El día se determina automáticamente basado en la jornada seleccionada -->
+      </div>
+    </header>
+
+    <!-- Schedule Management View -->
+    <div class="view-content active" id="schedule-view">
+      <!-- Vista de Carreras para Horarios -->
+      <div class="card" id="careers-schedule-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">school</span>
+            Gestión de Horarios por Carrera
+          </div>
+        </div>
+        <div class="careers-grid" id="careers-schedule-grid">
+          <!-- Las carreras se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista de Horarios de una Carrera -->
+      <div class="card" id="schedules-card" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">calendar_month</span>
+            <span id="career-schedules-title">Horarios</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-back-careers-schedule">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver a Carreras
+            </button>
+            <button class="btn btn-primary" id="btn-new-schedule">
+              <span class="material-symbols-outlined">add</span>
+              Nuevo Horario
+            </button>
+          </div>
+        </div>
+        
+        <div class="schedule-list-container">
+          <!-- Filtros de búsqueda simplificados -->
+          <div class="schedule-filters">
+            <div class="filters-header">
+              <h3 class="filters-title">
+                <span class="material-symbols-outlined">filter_list</span>
+                Filtros de Búsqueda
+              </h3>
+            </div>
+            
+            <!-- Filtros principales -->
+            <div class="filters-row filters-basic">
+              <select id="filter-ciclo" class="form-control">
+                <option value="">Todos los ciclos</option>
+                <option value="1">Ciclo 1</option>
+                <option value="2">Ciclo 2</option>
+                <option value="3">Ciclo 3</option>
+                <option value="4">Ciclo 4</option>
+                <option value="5">Ciclo 5</option>
+                <option value="6">Ciclo 6</option>
+                <option value="7">Ciclo 7</option>
+                <option value="8">Ciclo 8</option>
+                <option value="9">Ciclo 9</option>
+                <option value="10">Ciclo 10</option>
+              </select>
+              <select id="filter-jornada" class="form-control">
+                <option value="">Todas las jornadas</option>
+                <option value="sabatina">Sabatina</option>
+                <option value="dominical">Dominical</option>
+                <option value="matutina">Matutina</option>
+                <option value="nocturna">Nocturna</option>
+              </select>
+              <select id="filter-plan" class="form-control">
+                <option value="">Todos los planes</option>
+                <option value="2015">Plan 2015</option>
+                <option value="2016">Plan 2016</option>
+                <option value="2017">Plan 2017</option>
+                <option value="2018">Plan 2018</option>
+                <option value="2019">Plan 2019</option>
+                <option value="2020">Plan 2020</option>
+                <option value="2021">Plan 2021</option>
+                <option value="2022">Plan 2022</option>
+                <option value="2023">Plan 2023</option>
+                <option value="2024">Plan 2024</option>
+                <option value="2025">Plan 2025</option>
+              </select>
+              <button class="btn btn-outline" id="btn-clear-filters">
+                <span class="material-symbols-outlined">clear</span>
+                Limpiar Filtros
+              </button>
+            </div>
+            
+            <!-- Contador de resultados -->
+            <div class="filters-footer">
+              <span class="results-count" id="results-count">Mostrando todos los horarios</span>
+            </div>
+          </div>
+          
+          <!-- Lista de horarios -->
+          <div class="schedule-list" id="schedule-list">
+            <!-- Los horarios se cargarán dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Editor View -->
+    <div class="view-content" id="schedule-editor-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">edit</span>
+            Editor de Horarios
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-cancel-edit">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver
+            </button>
+            <button class="btn btn-success" id="btn-save-schedule">
+              <span class="material-symbols-outlined">save</span>
+              Guardar Horario
+            </button>
+          </div>
+        </div>
+        
+        <!-- Formulario de metadatos del horario -->
+        <div class="metadata-form">
+          <div class="form-group">
+            <label class="form-label">Carrera</label>
+            <div class="form-control" id="schedule-carrera-display" style="pointer-events: none; opacity: 0.9;"></div>
+            <select id="schedule-carrera" class="form-control" required style="display: none;"></select>
+          </div>
+          
+          <div class="form-group" id="custom-carrera-group" style="display: none;">
+            <label for="schedule-carrera-custom" class="form-label">Especificar Carrera *</label>
+            <input type="text" id="schedule-carrera-custom" class="form-control" placeholder="Ingrese el nombre de la carrera">
+          </div>
+          
+          <div class="form-group">
+            <label for="schedule-semester" class="form-label">Semestre *</label>
+            <select id="schedule-semester" class="form-control" required>
+              <option value="">Seleccionar semestre</option>
+              <option value="I">Semestre I</option>
+              <option value="II">Semestre II</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="schedule-ciclo" class="form-label">Ciclo Académico *</label>
+            <select id="schedule-ciclo" class="form-control" required>
+              <option value="">Seleccionar ciclo</option>
+              <option value="1">Ciclo 1</option>
+              <option value="2">Ciclo 2</option>
+              <option value="3">Ciclo 3</option>
+              <option value="4">Ciclo 4</option>
+              <option value="5">Ciclo 5</option>
+              <option value="6">Ciclo 6</option>
+              <option value="7">Ciclo 7</option>
+              <option value="8">Ciclo 8</option>
+              <option value="9">Ciclo 9</option>
+              <option value="10">Ciclo 10</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="schedule-jornada" class="form-label">Jornada *</label>
+            <select id="schedule-jornada" class="form-control" required>
+              <option value="">Seleccionar jornada</option>
+              <option value="sabatina">Sábado</option>
+              <option value="dominical">Domingo</option>
+              <!-- Futuras jornadas se pueden agregar aquí:
+              <option value="matutina">Matutina</option>
+              <option value="vespertina">Vespertina</option>
+              <option value="nocturna">Nocturna</option>
+              -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="schedule-plan" class="form-label">Plan de Estudios *</label>
+            <select id="schedule-plan" class="form-control" required>
+              <option value="">Seleccionar plan de estudios</option>
+              <option value="2015">Plan 2015</option>
+              <option value="2016">Plan 2016</option>
+              <option value="2017">Plan 2017</option>
+              <option value="2018">Plan 2018</option>
+              <option value="2019">Plan 2019</option>
+              <option value="2020">Plan 2020</option>
+              <option value="2021">Plan 2021</option>
+              <option value="2022">Plan 2022</option>
+              <option value="2023">Plan 2023</option>
+              <option value="2024">Plan 2024</option>
+              <option value="2025">Plan 2025</option>
+              <option value="2026">Plan 2026</option>
+              <option value="2027">Plan 2027</option>
+              <option value="2028">Plan 2028</option>
+              <option value="2029">Plan 2029</option>
+              <option value="2030">Plan 2030</option>
+              <option value="2031">Plan 2031</option>
+              <option value="2032">Plan 2032</option>
+              <option value="2033">Plan 2033</option>
+              <option value="2034">Plan 2034</option>
+              <option value="2035">Plan 2035</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Vista previa del nombre -->
+        <div class="name-preview">
+          <p class="name-preview-text" id="name-preview">Selecciona carrera, ciclo y jornada para generar el nombre</p>
+        </div>
+        
+        
+        
+        <!-- Controles del horario -->
+        <div class="schedule-controls">
+          <button class="btn btn-primary" id="btn-agregar-seccion">
+            <span class="material-symbols-outlined">add</span>
+            Agregar Sección
+          </button>
+          <button class="btn btn-warning" id="btn-eliminar-seccion">
+            <span class="material-symbols-outlined">remove</span>
+            Eliminar Sección
+          </button>
+          <button class="btn btn-secondary" id="btn-clear-schedule">
+            <span class="material-symbols-outlined">clear</span>
+            Limpiar Horario
+          </button>
+          <button class="btn btn-info" id="btn-validate-schedule">
+            <span class="material-symbols-outlined">check_circle</span>
+            Validar Horario
+          </button>
+        </div>
+        
+        <!-- Tabla de horarios -->
+        <div class="schedule-container">
+          <div id="schedule-container">
+            <!-- La tabla se generará dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teachers View -->
+    <div class="view-content" id="teachers-view">
+      <!-- Vista de Carreras -->
+      <div class="card" id="careers-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">school</span>
+            Catedráticos por Carrera
+          </div>
+        </div>
+        <div class="careers-grid" id="careers-grid">
+          <!-- Las carreras se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista de Catedráticos de una Carrera -->
+      <div class="card" id="teachers-card" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">person</span>
+            <span id="career-teachers-title">Catedráticos</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-back-careers">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver a Carreras
+            </button>
+            <button class="btn btn-primary" id="btn-add-teacher-career">
+              <span class="material-symbols-outlined">add</span>
+              Agregar Catedrático
+            </button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table" id="teachers-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Especialidad</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Los datos se cargarán dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classrooms View (Edificios) -->
+    <div class="view-content" id="classrooms-view">
+      <!-- Vista de Edificios -->
+      <div class="card" id="buildings-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">business</span>
+            Gestión de Edificios
+          </div>
+          <button class="btn btn-primary" id="btn-add-building">
+            <span class="material-symbols-outlined">add</span>
+            Agregar Edificio
+          </button>
+        </div>
+        <div class="careers-grid" id="buildings-grid">
+          <!-- Los edificios se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista de Salones de un Edificio -->
+      <div class="card" id="classrooms-card" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">meeting_room</span>
+            <span id="building-classrooms-title">Salones</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-back-buildings">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver a Edificios
+            </button>
+            <button class="btn btn-primary" id="btn-add-classroom">
+              <span class="material-symbols-outlined">add</span>
+              Agregar Salón
+            </button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table" id="classrooms-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nivel</th>
+                <th>Número</th>
+                <th>Capacidad</th>
+                <th>Tipo</th>
+                <th>Equipamiento</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Los datos se cargarán dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subjects View (Carreras) -->
+    <div class="view-content" id="subjects-view">
+      <!-- Vista de Carreras -->
+      <div class="card" id="careers-subjects-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">school</span>
+            Gestión de Carreras
+          </div>
+          <button class="btn btn-primary" id="btn-add-career">
+            <span class="material-symbols-outlined">add</span>
+            Agregar Carrera
+          </button>
+        </div>
+        <div class="careers-grid" id="careers-subjects-grid">
+          <!-- Las carreras se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista de Ciclos de una Carrera -->
+      <div class="card" id="cycles-card" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">layers</span>
+            <span id="career-cycles-title">Ciclos</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-back-careers-subjects">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver a Carreras
+            </button>
+            <button class="btn btn-primary" id="btn-add-cycle">
+              <span class="material-symbols-outlined">add</span>
+              Agregar Ciclo
+            </button>
+          </div>
+        </div>
+        <div class="cycles-grid" id="cycles-grid">
+          <!-- Los ciclos se cargarán dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista de Cursos de un Ciclo -->
+      <div class="card" id="courses-card" style="display: none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">book</span>
+            <span id="cycle-courses-title">Cursos</span>
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-back-cycles">
+              <span class="material-symbols-outlined">arrow_back</span>
+              Volver a Ciclos
+            </button>
+            <button class="btn btn-primary" id="btn-add-course">
+              <span class="material-symbols-outlined">add</span>
+              Agregar Curso
+            </button>
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="table" id="courses-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Créditos</th>
+                <th>Prerrequisitos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Los datos se cargarán dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subjects Table View (Materias) -->
+    <div class="view-content" id="subjects-table-view" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">book</span>
+            Gestión de Materias
+          </div>
+          <button class="btn btn-primary" id="btn-add-subject">
+            <span class="material-symbols-outlined">add</span>
+            Agregar Materia
+          </button>
+        </div>
+        <div class="table-container">
+          <table class="table" id="subjects-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Ciclo</th>
+                <th>Créditos</th>
+                <th>Prerrequisitos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Los datos se cargarán dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export View -->
+    <div class="view-content" id="export-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">download</span>
+            Exportar Datos
+          </div>
+        </div>
+        <div class="d-grid gap-3">
+          <!-- BOTONES TIPO CARD -->
+          <div class="d-grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); display: grid;">
+            <button class="card" id="btn-card-batch" style="cursor: pointer; text-align:left;">
+              <div class="card-title">
+                <span class="material-symbols-outlined">filter_alt</span>
+                Imprimir por lotes (PDF)
+              </div>
+              <div class="text-muted">Filtra por carrera, plan, semestre y jornada</div>
+            </button>
+            <button class="card" id="btn-card-indiv" style="cursor: pointer; text-align:left;">
+              <div class="card-title">
+                <span class="material-symbols-outlined">filter_list</span>
+                Imprimir individual (PDF)
+              </div>
+              <div class="text-muted">Filtra y selecciona un horario específico</div>
+            </button>
+            <button class="card" id="btn-card-teachers" style="cursor: pointer; text-align:left;">
+              <div class="card-title">
+                <span class="material-symbols-outlined">table_chart</span>
+                Catedráticos por carrera (PDF)
+              </div>
+              <div class="text-muted">Reporte por carrera, semestre, jornada y plan</div>
+            </button>
+          </div>
+
+          <!-- BLOQUE: Exportar por lotes mediante filtros -->
+          <div class="card" id="batch-form" style="display:none;">
+            <div class="card-title">
+              <span class="material-symbols-outlined">filter_alt</span>
+              Imprimir por lotes (PDF)
+            </div>
+            <div class="d-grid gap-2">
+              <div class="form-group">
+                <label class="form-label">Carrera</label>
+                <select id="batch-career" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Plan (Año)</label>
+                <select id="batch-plan" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Semestre</label>
+                <select id="batch-semester" class="form-control">
+                  <option value="I">Semestre I (1,3,5,7,9)</option>
+                  <option value="II">Semestre II (2,4,6,8,10)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jornada</label>
+                <select id="batch-jornada" class="form-control">
+                  <option value="sabatina">Sabatina</option>
+                  <option value="dominical">Dominical</option>
+                  <option value="matutina">Matutina (L-V)</option>
+                  <option value="nocturna">Nocturna (L-V)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <!-- Ciclo removido en impresión por lotes -->
+              </div>
+              <button class="btn btn-primary" id="btn-export-batch-pdf">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                Exportar PDF (lotes)
+              </button>
+            </div>
+          </div>
+
+          <!-- BLOQUE: Exportar individual mediante filtros -->
+          <div class="card" id="indiv-form" style="display:none;">
+            <div class="card-title">
+              <span class="material-symbols-outlined">filter_list</span>
+              Imprimir individual (PDF)
+            </div>
+            <div class="d-grid gap-2">
+              <div class="form-group">
+                <label class="form-label">Carrera</label>
+                <select id="indiv-career" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Plan (Año)</label>
+                <select id="indiv-plan" class="form-control"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Semestre</label>
+                <select id="indiv-semester" class="form-control">
+                  <option value="I">Semestre I (1,3,5,7,9)</option>
+                  <option value="II">Semestre II (2,4,6,8,10)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jornada</label>
+                <select id="indiv-jornada" class="form-control">
+                  <option value="sabatina">Sabatina</option>
+                  <option value="dominical">Dominical</option>
+                  <option value="matutina">Matutina (L-V)</option>
+                  <option value="nocturna">Nocturna (L-V)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Ciclo</label>
+                <select id="indiv-cycle" class="form-control">
+                  <option value="">Todos</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horario</label>
+                <select id="indiv-schedule" class="form-control"></select>
+              </div>
+              <button class="btn btn-primary" id="btn-export-indiv-pdf">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                Exportar PDF (individual)
+              </button>
+            </div>
+          </div>
+
+          <!-- Reporte de catedráticos -->
+          <div class="card" id="teachers-form" style="display:none;">
+            <div class="card-title">
+              <span class="material-symbols-outlined">table_chart</span>
+              Catedráticos por carrera (PDF)
+            </div>
+            <div class="d-grid gap-2">
+              <select id="report-career" class="form-control"></select>
+              <select id="report-semester" class="form-control">
+                <option value="I">Semestre I (1,3,5,7,9)</option>
+                <option value="II">Semestre II (2,4,6,8,10)</option>
+              </select>
+              <select id="report-jornada" class="form-control">
+                <option value="sabatina">Sabatina</option>
+                <option value="dominical">Dominical</option>
+                <option value="matutina">Matutina (L-V)</option>
+                <option value="nocturna">Nocturna (L-V)</option>
+              </select>
+              <select id="report-plan" class="form-control"></select>
+              <button class="btn btn-primary" id="btn-export-teachers-report">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                Exportar PDF (catedráticos)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Import View -->
+    <div class="view-content" id="import-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">upload</span>
+            Importar Datos
+          </div>
+        </div>
+        <div class="d-grid gap-3">
+          <div class="form-group">
+            <label for="import-file" class="form-label">Seleccionar Archivo</label>
+            <input type="file" id="import-file" class="form-control" accept=".json,.csv,.xlsx">
+          </div>
+          <button class="btn btn-primary">
+            <span class="material-symbols-outlined">upload</span>
+            Importar Datos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div class="view-content" id="settings-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="card-icon material-symbols-outlined">settings</span>
+            Configuración
+          </div>
+        </div>
+        <div class="d-grid gap-3">
+          <div class="form-group">
+            <label for="theme-select" class="form-label">Tema</label>
+            <select id="theme-select" class="form-control">
+              <option value="light">Claro</option>
+              <option value="dark">Oscuro</option>
+              <option value="auto">Automático</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="language-select" class="form-label">Idioma</label>
+            <select id="language-select" class="form-control">
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <button class="btn btn-primary">
+            <span class="material-symbols-outlined">save</span>
+            Guardar Configuración
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Título del Modal</h3>
+        <button class="modal-close" id="modal-close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- El contenido se cargará dinámicamente -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- Los botones se cargarán dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script>
+    // Bootstrap mínimo para que el legacy detecte App y evite listeners duplicados
+    window.App = window.App || {
+      components: new Map(),
+      register(name, api) { this.components.set(name, api); },
+      get(name) { return this.components.get(name); }
+    };
+  </script>
+  <script src="script.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
